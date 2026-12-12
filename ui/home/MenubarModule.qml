@@ -14,6 +14,9 @@ import "./../student" as StudentModule
 import "./../course" as CourseModule
 import "./../evaluation" as EvalModule
 
+import "./../backup/" as BackupModule
+import "./../resetDb/" as ResetModule
+
 
 MenuBar {
     id: menubarId
@@ -167,6 +170,34 @@ MenuBar {
             }
             icon.source: "qrc:/assets/images/users.png"; icon.width: 24;icon.height:24;icon.color:"transparent"
         }
+        MenuSeparator { }
+        Action {
+            text: "بکاپ‌گیری از دیتابیس";
+            enabled: superAdmin
+
+            onTriggered:
+            {
+                if(menubarId.appStackView.currentItem.objectName === "backupOn")
+                menubarId.appStackView.pop();
+
+                menubarId.appStackView.push(backupComponent,{objectName: "backupOn"});
+            }
+            icon.source: "qrc:/assets/images/db.png"; icon.width: 24;icon.height:24;icon.color:"transparent"
+        }
+        MenuSeparator { }
+        Action {
+            text: "بازنشانی دیتابیس";
+            enabled: superAdmin
+
+            onTriggered:
+            {
+                if(menubarId.appStackView.currentItem.objectName === "dbResetOn")
+                menubarId.appStackView.pop();
+
+                menubarId.appStackView.push(resetDbComponent,{objectName: "dbResetOn"});
+            }
+            icon.source: "qrc:/assets/images/resetDb.png"; icon.width: 24;icon.height:24;icon.color:"transparent"
+        }
 
         // MenuSeparator { }
 
@@ -248,5 +279,18 @@ MenuBar {
     }
 
 
+    // Backup
+    Component
+    {
+        id: backupComponent
+        BackupModule.Db{appStackView: menubarId.appStackView;}
+    }
+
+    // reset db
+    Component
+    {
+        id: resetDbComponent
+        ResetModule.ResetDb{appStackView: menubarId.appStackView;}
+    }
 
 }

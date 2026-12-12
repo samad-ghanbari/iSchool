@@ -22,7 +22,7 @@
 # open inno software and give exe and setup folder  and compile it to create setup
 
 # TAG 
-# git tag -a "Version-3.1.0" -m "iSchool Version 3.1.0"
+# git tag -a "Version-3.2.0" -m "iSchool Version 3.2.0"
 
 cmake_minimum_required(VERSION 3.16)
 
@@ -66,6 +66,12 @@ qt_add_qml_module(appiSchool
     RESOURCES assets.qrc
 
     QML_FILES
+    # Backup
+    ui/backup/Db.qml
+
+    #reset db
+    ui/resetDb/ResetDb.qml
+
     # BASE
         ui/base/Base.qml
         ui/base/Base.js
@@ -238,6 +244,10 @@ qt_add_resources(appiSchool "assets"
         assets/images/background/back3.jpg
         assets/images/background/back4.jpg
         assets/images/background/back5.jpg
+
+        assets/images/db.png
+        assets/images/resetDb.png
+
     #PUBLIC
         assets/images/arrow-down.png
         assets/images/arrow-left.png
