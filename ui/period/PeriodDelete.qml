@@ -173,6 +173,37 @@ Page {
                                     font.bold: true
                                 }
 
+                                Item
+                                {
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 50
+                                }
+
+
+                                Rectangle {
+                                    Layout.columnSpan: 2
+                                    Layout.preferredHeight: 50
+                                    Layout.fillWidth: true
+
+                                    color: "#FF9999"
+                                    radius: 5
+
+                                    Switch {
+                                        id: cascaseSW
+
+                                        anchors.centerIn: parent
+
+                                        text: "حذف کلیه اطلاعات زیرمجموعه سال‌تحصیلی"
+                                        checked: false
+
+                                        font.family: "Kalameh"
+                                        font.pixelSize: 16
+
+                                        palette.text: "black"
+                                        palette.highlight: "red"
+                                    }
+                                }
+
                             }
 
                             Item
@@ -228,13 +259,13 @@ Page {
     DialogBox.BaseDialog
     {
         id: periodDelDialog
-        dialogTitle:  "حذف دوره"
-        dialogText: "آیا از حذف دوره از سامانه مطمئن می‌باشید؟"
+        dialogTitle:  "حذف سال تحصیلی"
+        dialogText: "آیا از حذف سال تحصیلی از سامانه مطمئن می‌باشید؟"
         acceptVisible: true
         rejectVisible: true
 
         onDialogAccepted: function(){
-            if(dbMan.periodDelete(deletePage.period_id)){
+            if(dbMan.periodDelete(deletePage.period_id, cascaseSW.checked)){
                 deletePage.deletedSignal();
                 periodSuccessDelDialog.open();
             }
@@ -246,8 +277,8 @@ Page {
     DialogBox.BaseDialog
     {
         id: periodSuccessDelDialog
-        dialogTitle:  "حذف دوره"
-        dialogText: "حذف دوره با موفقیت صورت پذیرفت"
+        dialogTitle:  "حذف سال تحصیلی"
+        dialogText: "حذف سال تحصیلی با موفقیت صورت پذیرفت"
         acceptVisible: true
         dialogSuccess: true
         onDialogAccepted: function(){

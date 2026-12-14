@@ -887,6 +887,9 @@ Page {
                                                 property bool editFlag : false
                                                 property int sceID : (typeof evalRecDel.model["student_course_eval_id"] != "undefined")? parseInt(evalRecDel.model["student_course_eval_id"]) : -1;
                                                 property real value : {
+
+                                                    if(evalRecDel.model["grade"] === null)
+                                                        return -1000;
                                                     if(typeof evalRecDel.model["grade"] != "undefined"){
                                                         if(evalRecDel.model["grade"] !== "")
                                                             return evalRecDel.model["grade"];
@@ -900,6 +903,8 @@ Page {
                                                 {
                                                     te.editFlag = false
                                                     studentCoursesPageId.onEditing = false
+                                                    if(te.text === "-")
+                                                        te.text = "";
                                                     var v = parseFloat(te.text);
                                                     var scei = parseInt(evalRecDel.model["student_course_eval_id"]);
                                                     if(v > evalRecDel.model.max_grade)
