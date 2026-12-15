@@ -41,6 +41,24 @@ Page {
         Item
         {
             Layout.fillWidth: true
+            Layout.preferredHeight: 20
+        }
+        Text {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 64
+            verticalAlignment: Qt.AlignVCenter
+            horizontalAlignment: Qt.AlignHCenter
+            text: "برای تهیه نسخه پشتیبان از پایگاه داده، لطفاً برنامه را با دسترسی Administrator اجرا کنید."
+            font.family: "Kalameh"
+            font.pixelSize: 20
+            font.bold: true
+            color: "darkcyan"
+            style: Text.Outline
+            styleColor: "white"
+        }
+        Item
+        {
+            Layout.fillWidth: true
             Layout.preferredHeight: 50
         }
         Button {

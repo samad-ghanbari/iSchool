@@ -22,7 +22,7 @@
 # open inno software and give exe and setup folder  and compile it to create setup
 
 # TAG 
-# git tag -a "Version-3.2.1" -m "iSchool Version 3.2.1"
+# git tag -a "Version-3.2.2" -m "iSchool Version 3.2.2s"
 
 cmake_minimum_required(VERSION 3.16)
 
@@ -207,7 +207,7 @@ qt_add_qml_module(appiSchool
         QML_FILES ui/home/AverageReportModule.qml
         QML_FILES ui/home/CourseRankModule.qml
 
-        RESOURCES help/help3.2.1.pdf
+        RESOURCES help/help.pdf
 
 )
 
@@ -285,7 +285,7 @@ qt_add_resources(appiSchool "assets"
         assets/images/filter.png
         assets/images/comment.png
 
-        help/help3.2.1.pdf
+        help/help.pdf
 
     #LOGO
     FILES
